@@ -459,6 +459,41 @@ test('no horizontal overflow, clipped text or small targets at 320, 390, 768 and
   }
 });
 
+test('header fits the first screen at 320, 350, 360 and 390: logo, button, no sideways scroll', async () => {
+  const problems = [];
+  for (const width of [320, 350, 360, 390]) {
+    const p = await open({ width, height: 844 });
+    const check = (ok, text) => { if (!ok) problems.push(`${width}: ${text}`); };
+    await p.until(`document.querySelector('.brand-lockup').complete`, 'logo');
+    const h = await p.js(`(()=>{
+      const box=e=>{const r=e.getBoundingClientRect();return {l:r.left,r:r.right,t:r.top,b:r.bottom,w:r.width,h:r.height}};
+      const header=document.querySelector('.header'),logo=document.querySelector('.brand-lockup'),cta=document.querySelector('.head-cta'),v=visualViewport;
+      const label=document.createRange();label.selectNodeContents(cta.firstChild);const c=box(cta),css=getComputedStyle(cta);
+      const hit=[[c.l+2,c.t+1],[c.r-2,c.t+1],[c.l+2,c.b-1],[c.r-2,c.b-1]].every(([x,y])=>cta.contains(document.elementFromPoint(x,y)));
+      const out={view:[innerWidth,v.width,v.scale,v.offsetLeft,v.offsetTop,scrollY],page:document.documentElement.scrollWidth,
+        header:box(header),logo:box(logo),cta:c,label:box(label),lines:new Set([...label.getClientRects()].map(r=>Math.round(r.top))).size,
+        ratio:logo.naturalWidth/logo.naturalHeight,text:cta.textContent.trim(),href:cta.getAttribute('href'),font:parseFloat(css.fontSize),hit,
+        shown:css.visibility==='visible'&&+css.opacity===1,masked:[document.documentElement,document.body,header,header.firstElementChild,cta].filter(e=>getComputedStyle(e).overflowX!=='visible').length};return out})()`);
+    // innerWidth itself grows with an overflowing page on phones, so compare with the requested width only.
+    check(h.view.join() === [width, width, 1, 0, 0, 0].join(), `first screen is ${h.view}`);
+    check(h.page === width, `page is ${h.page} px wide`);
+    check(h.masked === 0, 'overflow is hidden instead of fixed');
+    check(h.header.l === 0 && h.header.r === width, `header ends at ${h.header.r}`);
+    const margin = width < 360 ? 12 : 0;
+    for (const name of ['logo', 'cta']) check(h[name].l >= margin && h[name].r <= width - margin && h[name].t >= h.header.t && h[name].b <= h.header.b, `${name} spans ${h[name].l.toFixed(1)} to ${h[name].r.toFixed(1)}`);
+    check(h.cta.l - h.logo.r >= 8, `logo and button are ${(h.cta.l - h.logo.r).toFixed(1)} px apart`);
+    check(h.logo.w >= 130 && Math.abs(h.logo.w / h.logo.h - h.ratio) < .1, `logo is ${h.logo.w.toFixed(1)} x ${h.logo.h.toFixed(1)}`);
+    check(h.text === 'Посмотреть пример ↗' && h.href === '#example' && h.shown, `button is "${h.text}" to ${h.href}`);
+    check(h.font >= 12 && h.lines === 1 && h.label.l >= h.cta.l && h.label.r <= h.cta.r, `button label: ${h.font} px, ${h.lines} lines`);
+    check(h.hit && (width >= 360 || h.cta.h >= 44), `button target is ${h.cta.h.toFixed(1)} px high`);
+    await p.shot(`header-${width}`, '.header');
+    await p.click('.head-cta');
+    await p.until(`location.hash==='#example'`, 'button opens the example');
+    await p.close();
+  }
+  assert.deepEqual(problems, []);
+});
+
 test('PDF opens and is labelled as a general sample', async () => {
   const p = await open();
   assert.match(await p.js(`document.querySelector('.specimen-copy').textContent`), /Общий образец[\s\S]*Файл один для всех/);
