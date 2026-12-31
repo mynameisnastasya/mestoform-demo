@@ -8,6 +8,7 @@ import { spawn } from 'node:child_process';
 import { readFile, mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { inflateSync } from 'node:zlib';
 import { join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -106,8 +107,9 @@ async function open({ width = 1440, height = 900, reduced = false, init } = {}) 
   return {
     js, until, call, requests, errors,
     // A real mouse click in the middle of the element, so covered or off-screen targets fail.
+    // Mouse input counts from the visual viewport, which shifts when a page is wider than the phone.
     async click(selector) {
-      const p = await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y);return {x,y,ok:!!t&&(t===e||e.contains(t)||t.contains(e))}})()`);
+      const p = await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2,t=document.elementFromPoint(x,y),v=visualViewport;return {x:x-v.offsetLeft,y:y-v.offsetTop,ok:!!t&&(t===e||e.contains(t)||t.contains(e))}})()`);
       assert.ok(p.ok, `${selector} is not clickable`);
       for (const type of ['mousePressed', 'mouseReleased']) await call('Input.dispatchMouseEvent', { type, x: p.x, y: p.y, button: 'left', clickCount: 1 });
     },
@@ -269,6 +271,163 @@ test('3D: orbit and walk render, respond to buttons, drag and keys, and follow t
   }
   assert.match(await p.js(`document.getElementById('viewer-notice').textContent`), /WebGL|Canvas/);
   assert.deepEqual(p.errors, []);
+  await p.close();
+});
+
+// Layout A geometry, read from what the page really draws: SVG attributes, WebGL model matrices, the walk code.
+// Units are the model's own conditional units, not a building measurement.
+const captureModel = `(()=>{const P=WebGLRenderingContext.prototype,name=P.getUniformLocation,set=P.uniformMatrix4fv,clear=P.clear;
+  P.getUniformLocation=function(p,n){const l=name.call(this,p,n);if(l)l.uname=n;return l};
+  P.clear=function(...a){window.drawn=[];return clear.apply(this,a)};
+  P.uniformMatrix4fv=function(l,t,m){if(l.uname==='uModel')window.drawn.push([...m]);else window.view=[...m];return set.call(this,l,t,m)}})()`;
+const chairParts = ['0.49,0.07,0.43', '0.47,0.4,0.07', '0.48,0.1,0.11', '0.055,0.44,0.055'];
+const mediaParts = ['1.46,0.4,0.4', '1.49,0.06,0.42', '0.02,0.25,0.02', '1.19,0.68,0.055', '1.08,0.57,0.014'];
+const footprint = (cx, cz, w, d, c, s) => { const x = (Math.abs(c) * w + Math.abs(s) * d) / 2, z = (Math.abs(s) * w + Math.abs(c) * d) / 2; return { x0: cx - x, x1: cx + x, z0: cz - z, z1: cz + z }; };
+const union = list => list.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), x1: Math.max(a.x1, b.x1), z0: Math.min(a.z0, b.z0), z1: Math.max(a.z1, b.z1) }));
+// Positive: free space between two footprints. Negative: they intersect by that much.
+const gap = (a, b) => Math.max(a.x0 - b.x1, b.x0 - a.x1, a.z0 - b.z1, b.z0 - a.z1);
+const same = (a, b, label) => Object.keys(a).forEach(k => assert.ok(Math.abs(a[k] - b[k]) < .002, `${label}: ${k} ${a[k].toFixed(3)} against ${b[k].toFixed(3)}`));
+const westFirst = list => list.sort((a, b) => a.x0 - b.x0 || a.z0 - b.z0);
+
+async function layoutA(p) {
+  const flat = await p.js(`(()=>{const g=document.getElementById('mf-plan-a'),n=(e,...k)=>k.map(i=>+e.getAttribute(i));
+    const f=n(document.querySelector('#mf-plan-base .mf-floor'),'x','y','width','height'),unit=f[2]/6.6,ox=f[0]+f[2]/2,oy=f[1]+f[3]/2;
+    const rect=e=>{const [x,y,w,h]=n(e,'x','y','width','height'),t=e.transform.baseVal.consolidate(),m=t?t.matrix:{a:1,b:0,c:0,d:1,e:0,f:0},X=x+w/2,Y=y+h/2;return [(m.a*X+m.c*Y+m.e-ox)/unit,(m.b*X+m.d*Y+m.f-oy)/unit,w/unit,h/unit,m.a,m.b]};
+    const t=n(g.querySelector('.mf-feature'),'cx','cy','rx','ry'),dot=n(g.querySelector('circle'),'cx','cy'),key=n(g.querySelector('.mf-key'),'x','y');
+    return {unit,ox,oy,chairs:[...g.querySelectorAll('.mf-chair')].map(rect),media:rect(g.querySelector('rect.mf-wood')),counter:rect(document.querySelector('#mf-plan-base .mf-cabinet')),
+      table:[(t[0]-ox)/unit,(t[1]-oy)/unit,2*t[2]/unit,2*t[3]/unit,1,0],dot:[(dot[0]-ox)/unit,(dot[1]-oy)/unit],key:[(key[0]-ox)/unit,(key[1]-oy)/unit]}})()`);
+  const plan = { ...flat, chairs: westFirst(flat.chairs.map(r => footprint(...r))), media: footprint(...flat.media), counter: footprint(...flat.counter), table: footprint(...flat.table) };
+
+  await p.click('[data-mode=orbit]');
+  await p.until('window.drawn&&window.drawn.length>50', 'WebGL scene');
+  const parts = (await p.js('window.drawn')).map(m => {
+    const size = [Math.hypot(m[0], m[1], m[2]), Math.hypot(m[4], m[5], m[6]), Math.hypot(m[8], m[9], m[10])];
+    return { size: size.map(v => +v.toFixed(3)).join(), x: m[12], z: m[14], box: footprint(m[12], m[14], size[0], size[2], m[0] / size[0], m[2] / size[0]) };
+  });
+  const named = (...sizes) => parts.filter(q => sizes.includes(q.size));
+  const seats = named(chairParts[0]);
+  const model = {
+    seats: westFirst(seats.map(s => s.box)),
+    chairs: westFirst(seats.map(s => union(named(...chairParts).filter(q => Math.hypot(q.x - s.x, q.z - s.z) < .26).map(q => q.box)))),
+    mediaTop: named(mediaParts[1])[0].box, media: union(named(...mediaParts).map(q => q.box)),
+    table: named('1.05,0.09,0.92')[0].box, counter: named('0.74,0.075,2.48')[0].box,
+  };
+
+  const source = await readFile(join(root, 'index.html'), 'utf8');
+  const canStand = source.match(/function canStand\(x,z\)\{[\s\S]*?\n\}/)[0];
+  const obstacles = new Function(`return ${canStand.match(/var a=(\[\[.*\]\]);/)[1]}`)();
+  const walk = {
+    boxes: obstacles.map(([x, z, w, d, a]) => footprint(x, z, w, d, Math.cos(a), Math.sin(a))),
+    canStand: new Function('plan', `${canStand};return canStand`)({ getAttribute: () => 'a' }),
+  };
+  return { plan, model, walk };
+}
+
+test('layout A: three chairs, none of them inside the TV unit, the table or the kitchen', async () => {
+  const p = await open({ init: captureModel });
+  const { plan, model } = await layoutA(p);
+  for (const [name, view] of Object.entries({ '2D': plan, '3D': model })) {
+    assert.equal(view.chairs.length, 3, name + ': table for three');
+    view.chairs.forEach((chair, i) => {
+      assert.ok(gap(chair, view.media) > .1, `${name}: chair ${i} to TV unit ${gap(chair, view.media).toFixed(3)}`);
+      assert.ok(gap(chair, view.counter) > .8, `${name}: chair ${i} to kitchen ${gap(chair, view.counter).toFixed(3)}`);
+      view.chairs.slice(i + 1).forEach(other => assert.ok(gap(chair, other) > 0, name + ': chairs apart'));
+    });
+    assert.ok(gap(view.table, view.media) > .5, name + ': table to TV unit');
+    assert.ok(gap(view.table, view.counter) > .8, `${name}: table to kitchen ${gap(view.table, view.counter).toFixed(3)}`);
+  }
+  await p.close();
+});
+
+test('layout A: plan, 3D and walk collisions share one geometry, labels point at the table', async () => {
+  const p = await open({ init: captureModel });
+  const { plan, model, walk } = await layoutA(p);
+  same(plan.media, model.mediaTop, 'TV unit 2D/3D'); same(plan.table, model.table, 'table 2D/3D');
+  plan.chairs.forEach((c, i) => same(c, model.seats[i], `chair ${i} 2D/3D`));
+  for (const [name, box] of [['TV unit', model.mediaTop], ['table', model.table], ...model.seats.map((s, i) => ['chair ' + i, s])]) {
+    const hit = walk.boxes.reduce((a, b) => Math.hypot(b.x0 - box.x0, b.z0 - box.z0) < Math.hypot(a.x0 - box.x0, a.z0 - box.z0) ? b : a);
+    same(box, hit, name + ' 3D/walk');
+  }
+  for (const box of [model.media, model.table, ...model.chairs]) for (const x of [box.x0, (box.x0 + box.x1) / 2, box.x1]) for (const z of [box.z0, (box.z0 + box.z1) / 2, box.z1])
+    assert.equal(walk.canStand(x, z), false, `walk goes through furniture at ${x.toFixed(2)}, ${z.toFixed(2)}`);
+  const aisle = (model.table.x1 + model.counter.x0) / 2;
+  for (let z = -1.9; z < 1.2; z += .05) assert.ok(walk.canStand(aisle, z), `kitchen aisle closed at z ${z.toFixed(2)}`);
+
+  const mid = (plan.table.x0 + plan.table.x1) / 2;
+  assert.ok(Math.abs(plan.dot[0] - mid) < .05 && plan.dot[1] > plan.table.z0 && plan.dot[1] < plan.table.z1, 'marker on the table');
+  assert.ok(Math.abs(plan.key[0] - plan.dot[0]) < .001, 'label lined up with its marker');
+
+  // The same through the real controls: keep walking forward, never end up inside furniture.
+  await p.click('[data-mode=walk]'); await p.js(`document.getElementById('studio-canvas').focus({preventScroll:true})`);
+  await p.press('w', 20);
+  await p.js(`new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(1))))`);
+  const m = await p.js('window.view');
+  // The eye is the point whose clip x and w are zero at eye height 1.52.
+  const [a, b, c, d] = [m[0], m[8], m[3], m[11]], e = -(m[4] * 1.52 + m[12]), f = -(m[7] * 1.52 + m[15]), det = a * d - b * c;
+  const eye = { x: (e * d - b * f) / det, z: (a * f - e * c) / det };
+  assert.ok(eye.z < 1.4, 'walked forward');
+  assert.ok(walk.canStand(eye.x, eye.z), `stopped inside furniture at ${eye.x.toFixed(2)}, ${eye.z.toFixed(2)}`);
+  assert.match(await p.js(`document.getElementById('camera-status').textContent`), /На пути мебель/);
+  assert.deepEqual(p.errors, []);
+  await p.close();
+});
+
+test('layout A: visible gap and readable label on every screen, in both palettes', async () => {
+  for (const width of [320, 390, 768, 1440]) {
+    const p = await open({ width, height: width < 700 ? 844 : 900, reduced: true, init: captureModel });
+    for (const palette of ['city', 'green']) {
+      await p.click('[data-mode=plan]'); await p.click(answer('ask-palette', palette));
+      assert.ok(await p.js(`document.getElementById('plan').classList.contains('layout-${palette}')`), `${width}: palette ${palette} applied`);
+      // Every plan on screen comes from the same drawing, so measure it at its real size in each place.
+      const views = await p.js(`[...document.querySelectorAll('svg:has(use[href="#mf-plan-a"])')].filter(e=>e.getBoundingClientRect().width>0).map(svg=>{
+        const v=svg.cloneNode(false),k=svg.getBoundingClientRect().width/560,box=e=>{const r=e.getBoundingClientRect();return {x0:r.left,x1:r.right,z0:r.top,z1:r.bottom}};v.removeAttribute('id');
+        v.append(document.getElementById('mf-plan-base').cloneNode(true),document.getElementById('mf-plan-a').cloneNode(true));v.style.cssText='display:block;position:fixed;left:0;top:0;width:'+560*k+'px;height:'+402*k+'px';svg.parentNode.append(v);
+        const g=v.lastChild,out={k,chairs:[...g.querySelectorAll('.mf-chair')].map(box),media:box(g.querySelector('rect.mf-wood')),key:box(g.querySelector('.mf-key')),kitchen:[...v.firstChild.querySelectorAll('.mf-cabinet,.mf-appliance')].map(box)};v.remove();return out})`);
+      assert.ok(views.length >= 2, `${width}: plan in the viewer and in the sheet`);
+      for (const v of views) {
+        const free = Math.min(...v.chairs.map(c => gap(c, v.media)));
+        assert.ok(free > 3, `${width} ${palette}: ${free.toFixed(1)} px between chair and TV unit`);
+        for (const other of [...v.chairs, ...v.kitchen, v.media]) assert.ok(gap(v.key, other) > 0, `${width} ${palette}: label covers furniture`);
+      }
+      await p.click('[data-mode=orbit]'); await p.until('window.drawn&&window.drawn.length>50', 'WebGL scene');
+      if (width === 390 || width === 1440) await p.shot(`a-orbit-${palette}-${width}`, '#viewer');
+      if (palette === 'city' && width === 1440) { await p.click('[data-mode=walk]'); await p.shot('a-walk-1440', '#viewer'); }
+      await p.click('[data-mode=plan]'); await p.shot(`a-plan-${palette}-${width}`, '#viewer');
+    }
+    assert.deepEqual(p.errors, []);
+    await p.close();
+  }
+});
+
+test('layout A: the sample PDF and its page preview show the same dining group', async () => {
+  const p = await open({ init: captureModel });
+  const { plan } = await layoutA(p);
+  const chairZ = (plan.chairs[0].z0 + plan.chairs[0].z1) / 2;
+  const probes = [
+    ['TV unit next to the chair', plan.media.x1 - .04, 'wood'],
+    ['floor just outside the table rim', plan.table.x0 - .025, 'floor', -.28],
+    ['east side of the table', plan.table.x1 - .08, 'table'],
+    ['floor east of the table', plan.table.x1 + .1, 'floor'],
+  ].map(([label, x, is, dz = 0]) => ({ label, is, x: x * plan.unit + plan.ox, y: (chairZ + dz) * plan.unit + plan.oy }));
+  const colours = { wood: [187, 160, 132], floor: [238, 232, 219], table: [204, 225, 199] };
+  const check = (where, pixel) => probes.forEach(q => {
+    const got = pixel(q.x, q.y), off = Math.max(...colours[q.is].map((v, i) => Math.abs(v - got[i])));
+    assert.ok(off < 22, `${where}, ${q.label}: ${got} is not ${q.is}`);
+  });
+
+  // Plan A is the first of the two 1900 px drawings in the PDF: ASCII85 + Flate, 8-bit RGB.
+  const pdf = (await readFile(join(root, 'sample-mestoform-v1.pdf'))).toString('latin1');
+  const at = pdf.search(/\/ColorSpace \/DeviceRGB[^>]*\/Width 1900/), from = pdf.indexOf('stream', at) + 6;
+  const text = pdf.slice(from, pdf.indexOf('~>', from)).replace(/\s/g, '').replace(/z/g, '!!!!!');
+  const bytes = Buffer.alloc(Math.ceil(text.length / 5) * 4);
+  for (let i = 0; i < text.length; i += 5) { let n = 0; for (let k = 0; k < 5; k++) n = n * 85 + (i + k < text.length ? text.charCodeAt(i + k) - 33 : 84); bytes.writeUInt32BE(n % 2 ** 32, i / 5 * 4); }
+  const raster = inflateSync(bytes.subarray(0, Math.floor(text.length * 4 / 5)));
+  check('PDF page 2', (x, y) => { const i = (Math.round(y * 1900 / 560) * 1900 + Math.round(x * 1900 / 560)) * 3; return [...raster.subarray(i, i + 3)]; });
+
+  // The preview is page 2 (841.89 x 595.28 pt) at 880 px; the drawing sits at 66, 200.45 pt and is 323.94 pt wide.
+  const image = await p.js(`(async()=>{const i=new Image();i.src=document.querySelector('.specimen-art img').src;await i.decode();const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext('2d');g.drawImage(i,0,0);
+    return ${JSON.stringify(probes)}.map(q=>[...g.getImageData(Math.round((66+q.x*323.94/560)*880/841.89),Math.round((200.45+q.y*323.94/560)*880/841.89),1,1).data].slice(0,3))})()`);
+  check('preview', (x, y) => image[probes.findIndex(q => q.x === x && q.y === y)]);
   await p.close();
 });
 
