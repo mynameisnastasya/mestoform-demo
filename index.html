@@ -84,7 +84,10 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
 .plan-legend i{width:9px;height:9px;border:1px solid #267240;background:#c8dfc5;display:inline-block}
 #plan{display:none;max-height:none;min-height:0;width:100%;height:auto;aspect-ratio:560/402;background:white;border:1px solid var(--line);margin-top:9px}
 #plan[data-layout=a] .mf-b,#plan[data-layout=b] .mf-a{display:none}
-.mf-boundary{fill:#68726b}.mf-floor{fill:#eee8db}.layout-green .mf-floor{fill:#e7e8db}.mf-rug{fill:#d8cebc;stroke:#bec3b5;stroke-width:1.1}.layout-green .mf-rug{fill:#cdd7c4}.mf-wood,.mf-cabinet{fill:#bba084;stroke:#796f63;stroke-width:.9}.layout-green .mf-wood,.layout-green .mf-cabinet{fill:#a6b49a;stroke:#78836d}.mf-sofa{fill:#cfc8b8;stroke:#85877a;stroke-width:1.2}.layout-green .mf-sofa{fill:#9fac98}.mf-back{fill:#aeafa0;stroke:#85877a;stroke-width:.8}.mf-seat{fill:#efeadf;stroke:#a0a194;stroke-width:.7}.mf-chair{fill:#ede8dc;stroke:#8f8b7b;stroke-width:1}.mf-appliance{fill:#717973;stroke:#566258;stroke-width:.7}.mf-burner{fill:none;stroke:#e0e4db;stroke-width:1.4}.mf-sink{fill:#c6cbc4;stroke:#818e81;stroke-width:1}.mf-feature{fill:#cce1c7;stroke:#267240;stroke-width:2.2}.mf-plant{fill:#7a9675;stroke:#5d7754;stroke-width:1}.mf-window{stroke:#c1e0e4;stroke-width:8}.mf-glazing{stroke:#557f87;stroke-width:1.5;fill:none}.mf-door-gap{stroke:#fff;stroke-width:9}.mf-door{stroke:#8a9289;stroke-width:1.2;fill:none;stroke-dasharray:4 3}.mf-label,.mf-small,.mf-key{font-family:Arial,sans-serif;fill:#414b42;font-size:11px;font-weight:700;letter-spacing:.025em}.mf-small{font-size:9px;fill:#627066;font-weight:500}.mf-key{font-size:10px;fill:#215f36}.mf-leader{stroke:#267240;stroke-width:1.2;fill:none}.mf-seam{stroke:#9da79e;stroke-width:1;fill:none}
+.mf-boundary{fill:#68726b}.mf-floor{fill:var(--mf-floor,#eee8db)}.mf-rug{fill:var(--mf-rug,#d8cebc);stroke:#bec3b5;stroke-width:1.1}.mf-wood,.mf-cabinet{fill:var(--mf-wood,#bba084);stroke:var(--mf-wood-line,#796f63);stroke-width:.9}.mf-sofa{fill:var(--mf-sofa,#cfc8b8);stroke:#85877a;stroke-width:1.2}
+/* Custom properties inherit into <use>; descendant selectors do not reach there. */
+.layout-green{--mf-floor:#e7e8db;--mf-rug:#cdd7c4;--mf-wood:#a6b49a;--mf-wood-line:#78836d;--mf-sofa:#9fac98}
+.mf-back{fill:#aeafa0;stroke:#85877a;stroke-width:.8}.mf-seat{fill:#efeadf;stroke:#a0a194;stroke-width:.7}.mf-chair{fill:#ede8dc;stroke:#8f8b7b;stroke-width:1}.mf-appliance{fill:#717973;stroke:#566258;stroke-width:.7}.mf-burner{fill:none;stroke:#e0e4db;stroke-width:1.4}.mf-sink{fill:#c6cbc4;stroke:#818e81;stroke-width:1}.mf-feature{fill:#cce1c7;stroke:#267240;stroke-width:2.2}.mf-plant{fill:#7a9675;stroke:#5d7754;stroke-width:1}.mf-window{stroke:#c1e0e4;stroke-width:8}.mf-glazing{stroke:#557f87;stroke-width:1.5;fill:none}.mf-door-gap{stroke:#fff;stroke-width:9}.mf-door{stroke:#8a9289;stroke-width:1.2;fill:none;stroke-dasharray:4 3}.mf-label,.mf-small,.mf-key{font-family:Arial,sans-serif;fill:#414b42;font-size:11px;font-weight:700;letter-spacing:.025em}.mf-small{font-size:9px;fill:#627066;font-weight:500}.mf-key{font-size:10px;fill:#215f36}.mf-leader{stroke:#267240;stroke-width:1.2;fill:none}.mf-seam{stroke:#9da79e;stroke-width:1;fill:none}
 .decision-kicker{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--moss);margin-bottom:11px}
 .decision-note{border-left:2px solid var(--moss);padding:1px 10px 1px 12px;margin:0 0 21px;display:grid;gap:5px}
 .decision-note span,.decision-cta>span{color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.055em}
@@ -121,6 +124,54 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
 .brand-lockup{display:block;width:200px;height:auto;max-width:100%;flex-shrink:0}@media(max-width:790px){.brand-lockup{width:154px}}
 .specimen{padding:45px 0 60px;border-bottom:1px solid var(--line)}.specimen-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,5vw,72px);align-items:center}.specimen-art{background:#edede7;border:1px solid var(--line);padding:clamp(12px,2vw,26px);}.specimen-art img{display:block;width:100%;height:auto;box-shadow:0 6px 22px rgba(29,34,30,.08)}.specimen-copy{max-width:470px}.specimen-copy .eyebrow{margin-bottom:18px}.specimen-copy h2{margin-bottom:18px}.specimen-copy .sub{margin-bottom:24px}.specimen-link{min-height:48px}.specimen-meta{font-size:12px;color:var(--muted);margin:12px 0 0;max-width:360px}.specimen-link:focus-visible{outline-offset:4px}@media(max-width:730px){.specimen{padding:35px 0 45px}.specimen-grid{grid-template-columns:1fr;gap:23px}.specimen-copy .sub{font-size:15px}.specimen-copy{max-width:none}.specimen-art{padding:10px}}
 .brief-preview{margin:18px 0 10px;padding:16px;background:#f1f2ec;border:1px solid var(--line)}.brief-preview[hidden]{display:none}.brief-preview label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}.brief-preview textarea{display:block;width:100%;min-height:180px;resize:vertical;padding:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5}.brief-preview .help{margin:8px 0 0;font-size:12px}.form-actions{flex-wrap:wrap}
+/* Decision sheet: task and seats are asked here; layout and palette stay owned by the viewer. */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#demo{border-bottom:0}
+.decide{padding-top:10px}
+.decide-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);grid-template-areas:"ask sheet" "diff sheet";grid-template-rows:auto 1fr;column-gap:clamp(28px,5vw,76px);row-gap:34px;align-items:start}
+.decide-ask{grid-area:ask;min-width:0}.decide-diff{grid-area:diff;min-width:0}.sheet{grid-area:sheet;min-width:0}
+.ask{border:0;margin:0;padding:0 0 24px;min-width:0}
+.ask legend{padding:0;margin-bottom:10px;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+.ask-options{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--white)}
+.ask-option{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:52px;padding:14px 13px;font-size:14px;line-height:1.4;cursor:pointer}
+.ask-option+.ask-option{border-left:1px solid var(--line)}
+.ask-option input{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:var(--moss)}
+.ask-option:hover{background:#f5f6f1}
+.ask-option:has(input:checked){box-shadow:inset 0 0 0 1px var(--moss)}
+.ask-option:has(input:focus-visible){outline:3px solid #986b3d;outline-offset:2px;z-index:1}
+.ask-option input:focus-visible{outline:none}
+.ask-option small{display:block;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+.diff-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;table-layout:fixed}
+.diff-table caption{text-align:left;font-size:16px;font-weight:700;letter-spacing:-.02em;padding-bottom:10px}
+.diff-table th,.diff-table td{text-align:left;vertical-align:top;font-weight:400;padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+.diff-table tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+.diff-table tbody th{color:var(--muted)}
+.diff-table thead th{font-weight:700}
+.diff-table .is-current{color:var(--moss2);font-weight:700}
+.sheet{background:var(--white);border:1px solid var(--line);border-top:2px solid var(--ink)}
+.sheet-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 22px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sheet-fit{font-weight:700;text-align:right}
+.sheet[data-fit=fit] .sheet-fit{color:var(--moss)}.sheet[data-fit=partial] .sheet-fit{color:#80572f}.sheet[data-fit=miss] .sheet-fit{color:#8c3a27}
+.sheet-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:24px 22px 22px;align-items:center}
+.sheet-head h3{font-size:clamp(27px,2.5vw,38px);line-height:1.06;margin-bottom:12px}
+.sheet-material{display:flex;gap:8px;align-items:center;font-size:14px;margin:0}
+.sheet-plan{display:block;width:100%;height:auto;aspect-ratio:560/402;background:#fff}
+.sheet-trade{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sheet-trade>div{padding:17px 22px 19px;min-width:0}
+.sheet-trade>div+div{border-left:1px solid var(--line);background:#f7f5ee}
+.sheet dt,.sheet-next h4{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px;letter-spacing:0;line-height:1.4}
+.sheet dd{margin:0;font-size:15px;line-height:1.5}
+.sheet-next{padding:18px 22px 4px}
+.sheet-next ul{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.55}
+.sheet-next li+li{margin-top:6px}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:9px;padding:16px 22px 20px}
+.sheet-actions .btn{min-height:48px;padding:11px 17px;gap:12px}
+.sheet-foot{margin:0;padding:13px 22px 15px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--muted)}
+.decide-link{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:12px;font-weight:700;color:var(--moss);text-decoration:none;border-bottom:1px solid var(--line)}
+.decide-link:hover{color:var(--moss2);border-color:var(--moss)}
+@media(max-width:1100px){.decide-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:26px}.sheet-head{grid-template-columns:1fr;gap:14px}.sheet-plan{max-width:360px}}
+@media(max-width:790px){.decide{padding-top:0}.decide-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"ask" "sheet" "diff";grid-template-rows:none;row-gap:26px}.ask{padding-bottom:20px}.decide-ask .ask:last-of-type{padding-bottom:0}.sheet-head{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px}}
+@media(max-width:600px){.sheet-top,.sheet-foot,.sheet-actions,.sheet-next{padding-left:16px;padding-right:16px}.sheet-head{grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 16px 16px}.sheet-plan{max-width:none}.ask-option{padding:13px 10px;gap:8px}.sheet-trade{grid-template-columns:1fr}.sheet-trade>div{padding:14px 16px 15px}.sheet-trade>div+div{border-left:0;border-top:1px solid var(--line)}.sheet-actions .btn{flex:1 1 100%;justify-content:space-between}}
 </style>
 </head>
 <body>
@@ -223,6 +274,9 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
 <button class="view-mode" type="button" data-mode="orbit" aria-pressed="false">Обзор 3D</button>
 <button class="view-mode" type="button" data-mode="walk" aria-pressed="false">Вид изнутри</button>
 </div><p class="viewer-tip">1. Выберите планировку · 2. Смените палитру · 3. Посмотрите в объёме</p><div class="viewer-content">
+<svg class="plan-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<pattern id="mf-floor-lines" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M0 0h29M0 29h29M15 0v29" stroke="#56735b" stroke-opacity=".10" stroke-width="1" fill="none"/></pattern>
+<g id="mf-plan-base"><rect x="52.0" y="42.0" width="456.20" height="328.90" rx="1" class="mf-boundary"/><rect x="59.0" y="49.0" width="442.20" height="314.90" class="mf-floor floor"/><rect x="59.0" y="49.0" width="442.20" height="314.90" fill="url(#mf-floor-lines)"/><path d="M142.75 45.0H424.15" class="mf-window"/><path d="M142.75 50.0H424.15 M237.22 41.0v12 M327.0 41.0v12" class="mf-glazing"/><path d="M238.56 367.9H327.0" class="mf-door-gap"/><path class="mf-door" d="M238.56 363.9V280.82 M238.56 280.82A83 83 0 0 1 321.64 363.9"/><text x="283.45" y="25.55" class="mf-small" text-anchor="middle">ОКНО</text><text x="283.45" y="387.35" class="mf-small" text-anchor="middle">ВХОД</text><rect class="mf-cabinet" x="451.62" y="57.38" width="49.58" height="166.16" rx="2"/><rect class="mf-appliance" x="462.01" y="65.08" width="28.81" height="30.82" rx="2"/><ellipse class="mf-burner" cx="468.37" cy="73.12" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="468.37" cy="87.86" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="484.45" cy="73.12" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="484.45" cy="87.86" rx="4.02" ry="4.02"/><rect class="mf-sink" x="462.01" y="147.82" width="28.81" height="28.81" rx="4"/><rect class="mf-seat" x="465.69" y="151.51" width="21.44" height="21.44" rx="4"/><rect class="mf-appliance" x="452.29" y="219.85" width="48.24" height="42.88" rx="3"/><text x="475.74" y="205.11" class="mf-small" text-anchor="middle">КУХНЯ</text><rect class="mf-cabinet" x="361.17" y="329.06" width="75.04" height="24.12" rx="3"/><ellipse class="mf-plant" cx="459.66" cy="336.43" rx="13.40" ry="13.40"/></g><g id="mf-plan-a"><rect class="mf-rug" x="95.18" y="105.28" width="175.54" height="154.10" rx="8"/><g><rect class="mf-sofa" x="32.53" y="152.18" width="164.15" height="61.64" rx="9" transform="rotate(-90,114.61,183.0)"/><rect class="mf-back" x="32.53" y="176.30" width="164.15" height="13.40" rx="4" transform="rotate(-90,114.61,183.0)"/><rect class="mf-seat" x="93.17" y="116.67" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,137.44)"/><rect class="mf-seat" x="93.17" y="162.23" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,183.0)"/><rect class="mf-seat" x="93.17" y="207.79" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,228.56)"/></g><ellipse class="mf-wood" cx="195.01" cy="183.67" rx="31.49" ry="21.44"/><rect class="mf-wood" x="214.10" y="169.60" width="99.83" height="28.14" rx="4" transform="rotate(90,264.02,183.67)"/><ellipse class="mf-feature" cx="343.75" cy="168.26" rx="35.18" ry="30.82"/><rect class="mf-chair" x="271.72" y="153.85" width="32.83" height="28.81" rx="5" transform="rotate(-90,288.14,168.26)"/><rect class="mf-chair" x="327.33" y="198.75" width="32.83" height="28.81" rx="5" transform="rotate(-180,343.75,213.15)"/><rect class="mf-chair" x="327.33" y="108.97" width="32.83" height="28.81" rx="5"/><text x="172.9" y="286.85" class="mf-label" text-anchor="middle">ОТДЫХ</text><text x="345.76" y="261.39" class="mf-key" text-anchor="middle">СТОЛ НА ТРОИХ</text><path class="mf-leader" d="M 345.76 245.98 L 345.76 188.36"/><circle cx="345.76" cy="188.36" r="3.2" fill="#267240"/></g><g id="mf-plan-b"><rect class="mf-rug" x="82.45" y="90.88" width="174.20" height="137.35" rx="8"/><g><rect class="mf-sofa" x="90.83" y="82.50" width="164.15" height="61.64" rx="9"/><rect class="mf-back" x="90.83" y="106.62" width="164.15" height="13.40" rx="4"/><rect class="mf-seat" x="105.90" y="96.57" width="42.88" height="41.54" rx="6"/><rect class="mf-seat" x="151.46" y="96.57" width="42.88" height="41.54" rx="6"/><rect class="mf-seat" x="197.02" y="96.57" width="42.88" height="41.54" rx="6"/></g><ellipse class="mf-wood" cx="171.56" cy="193.05" rx="31.49" ry="21.44"/><rect class="mf-wood" x="122.99" y="256.70" width="99.83" height="28.14" rx="4" transform="rotate(-180,172.9,270.77)"/><rect class="mf-feature" x="289.48" y="65.41" width="93.80" height="40.87" rx="3"/><rect class="mf-appliance" x="316.95" y="73.79" width="38.86" height="5.36" rx="2"/><rect class="mf-chair" x="319.96" y="120.35" width="32.83" height="28.81" rx="5" transform="rotate(-180,336.38,134.76)"/><rect class="mf-rug" x="296.18" y="208.12" width="95.14" height="79.73" rx="6"/><rect class="mf-wood" x="305.56" y="219.51" width="73.70" height="39.53" rx="3"/><rect class="mf-chair" x="326.00" y="271.11" width="32.83" height="28.81" rx="5" transform="rotate(-180,342.41,285.51)"/><rect class="mf-chair" x="279.76" y="224.88" width="32.83" height="28.81" rx="5" transform="rotate(-90,296.18,239.28)"/><text x="172.9" y="315.66" class="mf-label" text-anchor="middle">ОТДЫХ</text><text x="337.05" y="176.3" class="mf-key" text-anchor="middle">РАБОТА</text><path class="mf-leader" d="M 337.05 161.56 L 337.05 99.25"/><circle cx="337.05" cy="99.25" r="3.2" fill="#267240"/><text x="344.42" y="321.69" class="mf-label" text-anchor="middle">СТОЛ НА ДВОИХ</text></g></defs></svg>
 <div class="photo-shell" id="photo-shell" hidden>
 <div class="material-labels"><span>ОРЕХ / ЛЁН</span><span>ШАЛФЕЙ / ДУБ</span></div>
 <div class="material-stage" id="material-stage" style="--split:50%">
@@ -242,22 +296,51 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
 </div><p id="model-hint">Перетащите для поворота модели. Кнопки меняют угол и масштаб.</p><p id="camera-status" role="status" aria-live="polite"></p></div>
 </div>
 <div id="plan-shell" class="plan-shell">
-<svg class="plan-definitions" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<pattern id="mf-floor-lines" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M0 0h29M0 29h29M15 0v29" stroke="#56735b" stroke-opacity=".10" stroke-width="1" fill="none"/></pattern>
-<g id="mf-plan-base"><rect x="52.0" y="42.0" width="456.20" height="328.90" rx="1" class="mf-boundary"/><rect x="59.0" y="49.0" width="442.20" height="314.90" class="mf-floor floor"/><rect x="59.0" y="49.0" width="442.20" height="314.90" fill="url(#mf-floor-lines)"/><path d="M142.75 45.0H424.15" class="mf-window"/><path d="M142.75 50.0H424.15 M237.22 41.0v12 M327.0 41.0v12" class="mf-glazing"/><path d="M238.56 367.9H327.0" class="mf-door-gap"/><path class="mf-door" d="M238.56 363.9V280.82 M238.56 280.82A83 83 0 0 1 321.64 363.9"/><text x="283.45" y="25.55" class="mf-small" text-anchor="middle">ОКНО</text><text x="283.45" y="387.35" class="mf-small" text-anchor="middle">ВХОД</text><rect class="mf-cabinet" x="451.62" y="57.38" width="49.58" height="166.16" rx="2"/><rect class="mf-appliance" x="462.01" y="65.08" width="28.81" height="30.82" rx="2"/><ellipse class="mf-burner" cx="468.37" cy="73.12" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="468.37" cy="87.86" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="484.45" cy="73.12" rx="4.02" ry="4.02"/><ellipse class="mf-burner" cx="484.45" cy="87.86" rx="4.02" ry="4.02"/><rect class="mf-sink" x="462.01" y="147.82" width="28.81" height="28.81" rx="4"/><rect class="mf-seat" x="465.69" y="151.51" width="21.44" height="21.44" rx="4"/><rect class="mf-appliance" x="452.29" y="219.85" width="48.24" height="42.88" rx="3"/><text x="475.74" y="205.11" class="mf-small" text-anchor="middle">КУХНЯ</text><rect class="mf-cabinet" x="361.17" y="329.06" width="75.04" height="24.12" rx="3"/><ellipse class="mf-plant" cx="459.66" cy="336.43" rx="13.40" ry="13.40"/></g><g id="mf-plan-a"><rect class="mf-rug" x="95.18" y="105.28" width="175.54" height="154.10" rx="8"/><g><rect class="mf-sofa" x="32.53" y="152.18" width="164.15" height="61.64" rx="9" transform="rotate(-90,114.61,183.0)"/><rect class="mf-back" x="32.53" y="176.30" width="164.15" height="13.40" rx="4" transform="rotate(-90,114.61,183.0)"/><rect class="mf-seat" x="93.17" y="116.67" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,137.44)"/><rect class="mf-seat" x="93.17" y="162.23" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,183.0)"/><rect class="mf-seat" x="93.17" y="207.79" width="42.88" height="41.54" rx="6" transform="rotate(-90,114.61,228.56)"/></g><ellipse class="mf-wood" cx="195.01" cy="183.67" rx="31.49" ry="21.44"/><rect class="mf-wood" x="214.10" y="169.60" width="99.83" height="28.14" rx="4" transform="rotate(90,264.02,183.67)"/><ellipse class="mf-feature" cx="343.75" cy="168.26" rx="35.18" ry="30.82"/><rect class="mf-chair" x="271.72" y="153.85" width="32.83" height="28.81" rx="5" transform="rotate(-90,288.14,168.26)"/><rect class="mf-chair" x="327.33" y="198.75" width="32.83" height="28.81" rx="5" transform="rotate(-180,343.75,213.15)"/><rect class="mf-chair" x="327.33" y="108.97" width="32.83" height="28.81" rx="5"/><text x="172.9" y="286.85" class="mf-label" text-anchor="middle">ОТДЫХ</text><text x="345.76" y="261.39" class="mf-key" text-anchor="middle">СТОЛ НА ТРОИХ</text><path class="mf-leader" d="M 345.76 245.98 L 345.76 188.36"/><circle cx="345.76" cy="188.36" r="3.2" fill="#267240"/></g><g id="mf-plan-b"><rect class="mf-rug" x="82.45" y="90.88" width="174.20" height="137.35" rx="8"/><g><rect class="mf-sofa" x="90.83" y="82.50" width="164.15" height="61.64" rx="9"/><rect class="mf-back" x="90.83" y="106.62" width="164.15" height="13.40" rx="4"/><rect class="mf-seat" x="105.90" y="96.57" width="42.88" height="41.54" rx="6"/><rect class="mf-seat" x="151.46" y="96.57" width="42.88" height="41.54" rx="6"/><rect class="mf-seat" x="197.02" y="96.57" width="42.88" height="41.54" rx="6"/></g><ellipse class="mf-wood" cx="171.56" cy="193.05" rx="31.49" ry="21.44"/><rect class="mf-wood" x="122.99" y="256.70" width="99.83" height="28.14" rx="4" transform="rotate(-180,172.9,270.77)"/><rect class="mf-feature" x="289.48" y="65.41" width="93.80" height="40.87" rx="3"/><rect class="mf-appliance" x="316.95" y="73.79" width="38.86" height="5.36" rx="2"/><rect class="mf-chair" x="319.96" y="120.35" width="32.83" height="28.81" rx="5" transform="rotate(-180,336.38,134.76)"/><rect class="mf-rug" x="296.18" y="208.12" width="95.14" height="79.73" rx="6"/><rect class="mf-wood" x="305.56" y="219.51" width="73.70" height="39.53" rx="3"/><rect class="mf-chair" x="326.00" y="271.11" width="32.83" height="28.81" rx="5" transform="rotate(-180,342.41,285.51)"/><rect class="mf-chair" x="279.76" y="224.88" width="32.83" height="28.81" rx="5" transform="rotate(-90,296.18,239.28)"/><text x="172.9" y="315.66" class="mf-label" text-anchor="middle">ОТДЫХ</text><text x="337.05" y="176.3" class="mf-key" text-anchor="middle">РАБОТА</text><path class="mf-leader" d="M 337.05 161.56 L 337.05 99.25"/><circle cx="337.05" cy="99.25" r="3.2" fill="#267240"/><text x="344.42" y="321.69" class="mf-label" text-anchor="middle">СТОЛ НА ДВОИХ</text></g></defs></svg>
 <div class="plan-compare" role="group" aria-label="Сравнение двух сценариев">
 <button class="plan-preview" type="button" data-layout-preview="a" aria-pressed="true"><span class="plan-preview-caption"><span class="plan-variant">A</span><span><strong>Обеденная зона</strong><span class="plan-sub">Стол на троих · больше места для общения</span></span><span class="plan-mark" aria-hidden="true">✓</span></span><svg class="plan-preview-art" viewBox="0 0 560 402" aria-hidden="true"><use href="#mf-plan-base"/><use href="#mf-plan-a"/></svg></button>
 <button class="plan-preview" type="button" data-layout-preview="b" aria-pressed="false"><span class="plan-preview-caption"><span class="plan-variant">B</span><span><strong>Работа у окна</strong><span class="plan-sub">Отдельный стол · компактнее обеденная зона</span></span><span class="plan-mark" aria-hidden="true">✓</span></span><svg class="plan-preview-art" viewBox="0 0 560 402" aria-hidden="true"><use href="#mf-plan-base"/><use href="#mf-plan-b"/></svg></button></div>
 <svg class="plan-view layout-city" id="plan" data-layout="a" viewBox="0 0 560 402" role="img" aria-label="Вариант A: обеденная зона"><use href="#mf-plan-base"/><use href="#mf-plan-a" class="mf-a"/><use href="#mf-plan-b" class="mf-b"/></svg>
 <div class="plan-legend"><span><i></i>Изменяемая зона</span><span>Схематично · пропорции условны</span></div>
 </div></div><p class="viewer-notice" id="viewer-notice" role="status">Выберите A или B. В 3D открывается выбранная расстановка.</p><div class="viewer-bottom"><span id="viewer-kind">Схема расстановки · 2D</span><div class="palette-bar" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
-<div class="demo-controls" id="demo-controls"><div class="decision-kicker" id="decision-kicker">Решение 01 · Расстановка</div><h3 id="demo-name">Обеденная зона</h3><p class="small" id="demo-description">Полноценная круглая обеденная зона на троих рядом с кухней.</p><div class="decision-note" id="decision-note"><span>Что меняется</span><strong id="decision-tradeoff">Больше места для общения, но без постоянного рабочего стола.</strong></div><div id="layout-controls"><div class="label" id="layouts-label">Выбрать расстановку</div><div class="toggle" role="group" aria-labelledby="layouts-label"><button type="button" class="pill layout-button" data-layout="a" aria-pressed="true">A · Обеденная зона</button><button type="button" class="pill layout-button" data-layout="b" aria-pressed="false">B · Рабочее место</button></div></div><div id="palette-controls"><div class="label" id="palettes-label">Палитра модели</div><div class="toggle" role="group" aria-labelledby="palettes-label"><button type="button" class="pill palette-button" data-palette="city" aria-pressed="true"><span class="swatch warm" aria-hidden="true"></span> Песочный</button><button type="button" class="pill palette-button" data-palette="green" aria-pressed="false"><span class="swatch green" aria-hidden="true"></span> Шалфей</button></div></div><p class="details" aria-live="polite">Выбрано: <span class="demo-indicator" id="selection-status">обеденная зона · песочный</span><br><span id="decision-foot">Один и тот же план, два решения. В реальном проекте — по вашим исходным размерам.</span></p><button class="decision-next" type="button" id="decision-next" data-next="orbit">Посмотреть этот вариант в объёме <span aria-hidden="true">↗</span></button></div>
+<div class="demo-controls" id="demo-controls"><div class="decision-kicker" id="decision-kicker">Решение 01 · Расстановка</div><h3 id="demo-name">Обеденная зона</h3><p class="small" id="demo-description">Полноценная круглая обеденная зона на троих рядом с кухней.</p><div class="decision-note" id="decision-note"><span>Что меняется</span><strong id="decision-tradeoff">Больше места для общения, но без постоянного рабочего стола.</strong></div><div id="layout-controls"><div class="label" id="layouts-label">Выбрать расстановку</div><div class="toggle" role="group" aria-labelledby="layouts-label"><button type="button" class="pill layout-button" data-layout="a" aria-pressed="true">A · Обеденная зона</button><button type="button" class="pill layout-button" data-layout="b" aria-pressed="false">B · Рабочее место</button></div></div><div id="palette-controls"><div class="label" id="palettes-label">Палитра модели</div><div class="toggle" role="group" aria-labelledby="palettes-label"><button type="button" class="pill palette-button" data-palette="city" aria-pressed="true"><span class="swatch warm" aria-hidden="true"></span> Песочный</button><button type="button" class="pill palette-button" data-palette="green" aria-pressed="false"><span class="swatch green" aria-hidden="true"></span> Шалфей</button></div></div><p class="details" aria-live="polite">Выбрано: <span class="demo-indicator" id="selection-status">обеденная зона · песочный</span><br><span id="decision-foot">Один и тот же план, два решения. В реальном проекте — по вашим исходным размерам.</span></p><button class="decision-next" type="button" id="decision-next" data-next="orbit">Посмотреть этот вариант в объёме <span aria-hidden="true">↗</span></button><a class="decide-link" href="#decision">Подобрать вариант под задачу <span aria-hidden="true">↓</span></a></div>
 </div>
+</div></section>
+
+<section class="section decide" id="decision" aria-labelledby="decision-title"><div class="wrap">
+<div class="section-head"><h2 id="decision-title">Что выбрать<br>под свою жизнь.</h2><p>Обычный рендер показывает один готовый вид. Здесь можно поменять условие и сразу увидеть, чем придётся уступить.</p></div>
+<div class="decide-grid">
+<div class="decide-ask">
+<fieldset class="ask"><legend>Что чаще происходит в этой комнате?</legend><div class="ask-options">
+<label class="ask-option"><input type="radio" name="ask-task" value="dining" autocomplete="off" checked><span>Собираемся за столом</span></label>
+<label class="ask-option"><input type="radio" name="ask-task" value="work" autocomplete="off"><span>Работаю из дома</span></label></div></fieldset>
+<fieldset class="ask"><legend>Сколько человек обычно ест вместе?</legend><div class="ask-options">
+<label class="ask-option"><input type="radio" name="ask-seats" value="2" autocomplete="off"><span>Двое</span></label>
+<label class="ask-option"><input type="radio" name="ask-seats" value="3" autocomplete="off" checked><span>Трое</span></label></div></fieldset>
+<fieldset class="ask"><legend>Какая отделка ближе?</legend><div class="ask-options">
+<label class="ask-option"><input type="radio" name="ask-palette" value="city" autocomplete="off" checked><span>Орех и лён<small>теплее, контрастнее</small></span></label>
+<label class="ask-option"><input type="radio" name="ask-palette" value="green" autocomplete="off"><span>Шалфей и дуб<small>светлее, спокойнее</small></span></label></div></fieldset>
+</div>
+<article class="sheet" id="sheet" data-fit="fit" aria-labelledby="sheet-name">
+<div class="sheet-top"><span>Лист решения, Studio 01</span><span class="sheet-fit" id="sheet-fit">Подходит под условия</span></div>
+<div class="sheet-head"><div><h3 id="sheet-name">A. Обеденная зона</h3><p class="sheet-material"><i class="tone tone-warm" id="sheet-tone" aria-hidden="true"></i><span id="sheet-material">Орех и лён</span></p></div>
+<svg class="sheet-plan" id="sheet-plan" viewBox="0 0 560 402" aria-hidden="true"><use href="#mf-plan-base"/><use id="sheet-plan-use" href="#mf-plan-a"/></svg></div>
+<dl class="sheet-trade"><div><dt>Что получаете</dt><dd id="sheet-gain">Все трое сидят за одним столом рядом с кухней.</dd></div><div><dt>Чем уступаете</dt><dd id="sheet-cost">Постоянного рабочего места нет: ноутбук придётся убирать перед ужином.</dd></div></dl>
+<div class="sheet-next"><h4>Следующий шаг: проверить до ремонта</h4><ul><li id="sheet-check-layout">Отодвинуть стулья на замере и посмотреть, остаётся ли проход между столом и кухней.</li><li id="sheet-check-material">Посмотреть образцы ореха и льна у себя днём и вечером: на экране цвет условный.</li></ul></div>
+<div class="sheet-actions"><button class="btn" type="button" id="sheet-show"><span id="sheet-show-label">Посмотреть изнутри вариант A</span> <span aria-hidden="true">↑</span></button><button class="btn secondary" type="button" id="sheet-swap">Примерить вариант B</button></div>
+<p class="sheet-foot">Студия и ответы вымышлены, пропорции условны. Это ориентир для разговора, а не инженерный или строительный проект. Выбор не сохраняется и никуда не отправляется.</p>
+</article>
+<div class="decide-diff"><table class="diff-table"><caption>Чем A отличается от B</caption><thead><tr><td></td><th scope="col" data-diff="a">A. Обеденная зона</th><th scope="col" data-diff="b">B. Работа у окна</th></tr></thead><tbody>
+<tr><th scope="row">За столом</th><td data-diff="a">3 места</td><td data-diff="b">2 места</td></tr>
+<tr><th scope="row">Рабочий стол</th><td data-diff="a">нет</td><td data-diff="b">постоянный, у окна</td></tr>
+<tr><th scope="row">Диван</th><td data-diff="a">вдоль боковой стены</td><td data-diff="b">спинкой к окну</td></tr>
+<tr><th scope="row">Кухня, окно, вход</th><td colspan="2">одинаково, ничего не переносим</td></tr></tbody></table></div>
+</div>
+<p class="sr-only" id="sheet-announce" role="status"></p>
 </div></section>
 
 <section class="section specimen" id="example"><div class="wrap specimen-grid">
 <div class="specimen-art"><img src="assets/mestoform-sample-preview.webp" alt="Страница 2 образца PDF: два варианта планировки студии для сравнения" loading="lazy" width="880" height="622"></div>
-<div class="specimen-copy"><div class="eyebrow">Пример результата / Studio 01</div><h2>Что показывает концепция.</h2><p class="sub">Пример цифровой презентации решения: два варианта расстановки, визуальный ориентир отделки и краткий план того, что проверить перед реализацией.</p><a class="btn secondary specimen-link" href="sample-mestoform-v1.pdf" target="_blank" rel="noopener">Посмотреть пример PDF <span aria-hidden="true">↗</span></a><p class="specimen-meta">4 страницы · 1 МБ · условный пример, не клиентский проект и не строительные чертежи.</p></div>
+<div class="specimen-copy"><div class="eyebrow">Общий образец / Studio 01</div><h2>Что показывает концепция.</h2><p class="sub">Пример цифровой презентации решения: два варианта расстановки, визуальный ориентир отделки и краткий план того, что проверить перед реализацией.</p><a class="btn secondary specimen-link" href="sample-mestoform-v1.pdf" target="_blank" rel="noopener">Посмотреть пример PDF <span aria-hidden="true">↗</span></a><p class="specimen-meta">4 страницы · 1 МБ · условный пример, не клиентский проект и не строительные чертежи. Файл один для всех: в нём показан вариант B с орехом и льном, ваш выбор на странице его не меняет.</p></div>
 </div></section>
 
 
@@ -283,6 +366,58 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
     b:{title:'Рабочее место у окна',description:'Постоянный стол с естественным светом; диван развёрнут, обеденная зона рассчитана на двоих.',tradeoff:'Появляется отдельное рабочее место; обеденный стол становится компактнее.',label:'рабочее место',alt:'рабочий стол у окна, компактный обеденный стол на двоих'}
   };
   var colors={city:{label:'орех и лён',alt:'тёплая песочная палитра'},green:{label:'шалфей и дуб',alt:'шалфейная палитра'}};
+  // Decision sheet. `scenario` holds only the two answers the viewer does not know about.
+  var scenario={task:'dining',seats:'3'};
+  var best={dining:'a',work:'b'};
+  var fitLabels={fit:'Подходит под условия',partial:'Подходит с уступкой',miss:'Не под эти условия'};
+  var verdicts={
+    a:{
+      dining:{
+        3:{fit:'fit',gain:'Все трое сидят за одним столом рядом с кухней.',cost:'Постоянного рабочего места нет: ноутбук придётся убирать перед ужином.'},
+        2:{fit:'fit',gain:'Двоим свободно, третье место остаётся для гостя.',cost:'Третий стул занимает площадь, которую в B получает рабочий стол.'}},
+      work:{
+        3:{fit:'partial',gain:'Все трое помещаются за обеденным столом.',cost:'Работа и еда делят один стол: отдельного места для ноутбука нет.'},
+        2:{fit:'miss',gain:'Остаётся большой стол и место для гостя.',cost:'Работать придётся за обеденным столом и каждый раз его освобождать.'}}},
+    b:{
+      dining:{
+        3:{fit:'miss',gain:'У окна появляется рабочий стол.',cost:'Третьему нет места за обеденным столом, а рабочий стол нужен вам реже.'},
+        2:{fit:'partial',gain:'Двоим хватает компактного стола, и есть отдельное место для работы.',cost:'Место у окна занято столом, который нужен вам реже. Гостя посадить некуда.'}},
+      work:{
+        3:{fit:'partial',gain:'Рабочее место у окна не нужно собирать и разбирать.',cost:'Третьему нет места за обеденным столом. Оба условия сразу ни A, ни B не закрывают.'},
+        2:{fit:'fit',gain:'Отдельный стол у окна, двое обедают за компактным столом.',cost:'Обеденный стол рассчитан на двоих: гостя посадить некуда.'}}}
+  };
+  var layoutNames={a:'Обеденная зона',b:'Работа у окна'};
+  var layoutChecks={
+    a:'Отодвинуть стулья на замере и посмотреть, остаётся ли проход между столом и кухней.',
+    b:'Замерить место у окна: встанет ли стол, не мешают ли батарея и открытая створка.'
+  };
+  var materials={
+    city:{name:'Орех и лён',tone:'tone-warm',check:'Посмотреть образцы ореха и льна у себя днём и вечером: на экране цвет условный.'},
+    green:{name:'Шалфей и дуб',tone:'tone-sage',check:'Посмотреть образцы дуба и шалфейной краски у себя днём и вечером: на экране цвет условный.'}
+  };
+  function text(id,value){document.getElementById(id).textContent=value;}
+  function renderDecision(){
+    var verdict=verdicts[state.layout][scenario.task][scenario.seats],material=materials[state.palette],letter=state.layout.toUpperCase();
+    document.getElementById('sheet').dataset.fit=verdict.fit;
+    text('sheet-fit',fitLabels[verdict.fit]);
+    text('sheet-name',letter+'. '+layoutNames[state.layout]);
+    text('sheet-material',material.name);
+    document.getElementById('sheet-tone').className='tone '+material.tone;
+    document.getElementById('sheet-plan-use').setAttribute('href','#mf-plan-'+state.layout);
+    document.getElementById('sheet-plan').classList.toggle('layout-green',state.palette==='green');
+    text('sheet-gain',verdict.gain);text('sheet-cost',verdict.cost);
+    text('sheet-check-layout',layoutChecks[state.layout]);text('sheet-check-material',material.check);
+    text('sheet-show-label',(walkButton.disabled?'Посмотреть план ':'Посмотреть изнутри вариант ')+letter);
+    text('sheet-swap','Примерить вариант '+(state.layout==='a'?'B':'A'));
+    document.querySelectorAll('[data-diff]').forEach(function(cell){cell.classList.toggle('is-current',cell.dataset.diff===state.layout);});
+    [['ask-task',scenario.task],['ask-seats',scenario.seats],['ask-palette',state.palette]].forEach(function(pair){
+      document.querySelectorAll('input[name="'+pair[0]+'"]').forEach(function(input){input.checked=input.value===pair[1];});
+    });
+  }
+  function announceDecision(){
+    text('sheet-announce','Вариант '+state.layout.toUpperCase()+', '+materials[state.palette].name+'. '+document.getElementById('sheet-fit').textContent+'. Чем уступаете: '+document.getElementById('sheet-cost').textContent);
+  }
+  var walkButton=document.querySelector('.view-mode[data-mode="walk"]');
   var demoMode='plan',layoutControls=document.getElementById('layout-controls'),paletteControls=document.getElementById('palette-controls'),nextButton=document.getElementById('decision-next');
   function renderContext(){
     var opt=options[state.layout],photo=demoMode==='photo',isPlan=demoMode==='plan';
@@ -297,7 +432,7 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
     nextButton.dataset.next=photo?'plan':isPlan?'orbit':'plan';
     nextButton.innerHTML=(photo?'Сравнить планировки':isPlan?'Посмотреть этот вариант в объёме':'Вернуться к двум планам')+' <span aria-hidden="true">↗</span>';
   }
-  window.mestoformDemoContext=function(next){demoMode=next;renderContext();};
+  window.mestoformDemoContext=function(next){demoMode=next;renderContext();renderDecision();};
   function renderDemo(){
     plan.setAttribute('data-layout',state.layout);
     viewer.classList.toggle('layout-city',state.palette==='city');viewer.classList.toggle('layout-green',state.palette==='green');
@@ -307,10 +442,23 @@ body{background:var(--paper);font-family:var(--sans);letter-spacing:-.012em}h1,h
     document.querySelectorAll('.layout-button').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.layout===state.layout));});
     document.querySelectorAll('.palette-button').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.palette===state.palette));});
     document.querySelectorAll('.plan-preview').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.layoutPreview===state.layout));});
+    renderDecision();
   }
   document.querySelectorAll('.layout-button').forEach(function(button){button.addEventListener('click',function(){if(options[button.dataset.layout]){state.layout=button.dataset.layout;renderDemo();}});});
   document.querySelectorAll('.plan-preview').forEach(function(button){button.addEventListener('click',function(){if(options[button.dataset.layoutPreview]){state.layout=button.dataset.layoutPreview;renderDemo();}});});
   document.querySelectorAll('.palette-button').forEach(function(button){button.addEventListener('click',function(){if(colors[button.dataset.palette]){state.palette=button.dataset.palette;renderDemo();}});});
+  document.querySelectorAll('.ask input').forEach(function(input){input.addEventListener('change',function(){
+    if(input.name==='ask-task'){scenario.task=input.value;state.layout=best[input.value];}
+    else if(input.name==='ask-seats')scenario.seats=input.value;
+    else state.palette=input.value;
+    renderDemo();announceDecision();
+  });});
+  document.getElementById('sheet-swap').addEventListener('click',function(){state.layout=state.layout==='a'?'b':'a';renderDemo();announceDecision();});
+  document.getElementById('sheet-show').addEventListener('click',function(){
+    var target=walkButton.disabled?document.querySelector('.view-mode[data-mode="plan"]'):walkButton;
+    target.click();target.focus({preventScroll:true});
+    viewer.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
   renderDemo();
 
 }());
@@ -578,7 +726,7 @@ function cameraAction(action){
  }
  schedule();
 }
-function fallback(message){ready=false;setMode('plan');modeButtons.forEach(function(button){button.disabled=button.dataset.mode==='orbit'||button.dataset.mode==='walk';});notice.textContent=message;}
+function fallback(message){ready=false;modeButtons.forEach(function(button){button.disabled=button.dataset.mode==='orbit'||button.dataset.mode==='walk';});setMode('plan');notice.textContent=message;}
 modeButtons.forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
 function setSplit(n){n=clamp(Number(n),0,100);materialRange.value=n;materialStage.style.setProperty('--split',n+'%');materialRange.setAttribute('aria-valuetext',n===50?'Поровну: орех и шалфей':n+'% орех, '+(100-n)+'% шалфей');}
 materialRange.addEventListener('input',function(){setSplit(this.value);});
